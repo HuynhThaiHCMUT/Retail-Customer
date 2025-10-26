@@ -1,0 +1,42 @@
+.carousel {
+  display: flex;
+  align-items: center;
+}
+.carousel__viewport {
+  flex: 1;
+  overflow-x: auto;
+  padding: 12px 48px;
+}
+.carousel__track {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+.carousel__nav {
+  background: white;
+  border-radius: var(--radius-pill);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--card-border);
+  cursor: pointer;
+}
+
+.section__header {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.section__header h2 {
+  font-size: 28px;
+}
+.section__viewport {
+  overflow-x: auto;
+  padding: 18px 56px;
+}
+.section__track {
+  display: flex;
+  gap: 28px;
+}

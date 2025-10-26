@@ -1,0 +1,20 @@
+.order-container {
+  padding: 40px 80px;
+}
+
+.order-summary {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-total {
+  flex: 1;
+}
+
+.empty-cart {
+  font-size: 18px;
+  margin-bottom: 20px;
+}

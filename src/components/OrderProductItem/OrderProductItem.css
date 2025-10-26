@@ -1,0 +1,131 @@
+/* Pure CSS for the web component */
+
+.opi-root {
+  background: var(--opi-bg, #ffffff);
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial;
+}
+
+.opi-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  cursor: default;
+}
+
+.opi-row[onclick] {
+  cursor: pointer;
+}
+
+.opi-image {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: 0 0 48px;
+}
+
+.opi-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.opi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.opi-name {
+  font-size: 14px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #111;
+}
+
+.opi-total {
+  margin-left: 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.opi-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.opi-unit-price {
+  width: 25%;
+  min-width: 70px;
+  font-size: 13px;
+}
+
+.opi-select {
+  flex: 1 1 auto;
+  padding: 6px 8px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.opi-base-unit {
+  flex: 1;
+  font-size: 13px;
+}
+
+.opi-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  cursor: pointer;
+  min-width: 32px;
+  height: 32px;
+}
+
+.opi-icon-btn:active {
+  transform: translateY(1px);
+}
+
+.opi-quantity {
+  min-width: 28px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.opi-delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #c53030; /* red-ish */
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.opi-delete-btn:hover {
+  opacity: 0.9;
+}
+
+/* Small responsive tweak */
+@media (max-width: 480px) {
+  .opi-unit-price {
+    width: 30%;
+  }
+  .opi-image {
+    width: 40px;
+    height: 40px;
+  }
+}

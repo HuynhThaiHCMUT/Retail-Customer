@@ -1,0 +1,15 @@
+.checkout-container {
+  display: flex;
+}
+
+.checkout-info {
+  flex: 1;
+}
+
+.checkout-cart {
+  flex: 1;
+}
+
+.checkout-form {
+  padding: 20px 60px 20px 20px;
+}

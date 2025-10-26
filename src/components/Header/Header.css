@@ -1,0 +1,141 @@
+.rs-header {
+  background: var(--green);
+  color: white;
+}
+.rs-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.rs-header__logo {
+  height: 44px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.rs-search {
+  flex: 1;
+  display: flex;
+  max-width: 640px;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.rs-search__input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 0;
+  outline: none;
+}
+.rs-search__btn {
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.rs-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rs-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rs-user__name {
+  font-weight: 500;
+}
+
+.cart-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-button__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+}
+
+/* wrapper so dropdown can be absolutely positioned */
+.rs-user-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* make the user trigger a button (accessible) */
+.rs-user__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* focus style for keyboard users */
+.rs-user__trigger:focus {
+  outline: 2px solid rgba(255,255,255,0.18);
+  outline-offset: 2px;
+}
+
+/* dropdown menu */
+.rs-user__menu {
+  position: absolute;
+  right: 0;
+  margin-top: 8px;
+  min-width: 160px;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  z-index: 200;
+  overflow: hidden;
+}
+
+/* items inside menu */
+.rs-user__menu-item {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* hover/focus for items */
+.rs-user__menu-item:hover,
+.rs-user__menu-item:focus {
+  background: rgba(0,0,0,0.04);
+  outline: none;
+}
