@@ -1,11 +1,13 @@
 @import "variables.css";
 @import "base.css";
+
 @import "components/Header/Header.css";
 @import "components/ProductCard/ProductCard.css";
 @import "components/CategoryCard/CategoryCard.css";
 @import "components/Carousel/Carousel.css";
 @import "components/Dialog/Dialog.css";
 @import "components/OrderProductItem/OrderProductItem.css";
+
 @import "screens/auth/Auth.css";
 @import "screens/home/HomePage.css";
 @import "screens/product-list/ProductList.css";

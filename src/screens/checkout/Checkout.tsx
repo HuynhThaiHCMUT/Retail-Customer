@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import handleError from "../../utils/error-handler";
 import { useCreateOnlineOrderMutation } from "../../services/api";
-import { clearOrder } from "../../store/order.slice";
+import { clearOrder } from "../../store/order";
 import type z from "zod";
 import { useNavigate } from "react-router-dom";
 import { useDialog } from "../../components/Dialog/Dialog";
@@ -33,7 +33,11 @@ const Checkout: React.FC = () => {
     register,
     handleSubmit,
     formState: { errors }
-  } = useForm<CheckoutFormData>({ resolver: zodResolver(CheckoutSchema) });
+  } = useForm<CheckoutFormData>({ resolver: zodResolver(CheckoutSchema), defaultValues: {
+    customerName: user.name || "",
+    phone: user.phone || "",
+    address: "",
+  } });
 
   async function onSubmit(data: CheckoutFormData) {
     const payload: CreateOnlineOrderDto = {

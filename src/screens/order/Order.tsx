@@ -24,7 +24,7 @@ const Order: React.FC = () => {
               </div>
               <div className="order-summary">
                 <h3 className="order-total">Tổng cộng: {total} VND</h3>
-                <button className="btn btn-primary" onClick={() => navigate("/checkout")}>Thanh toán</button>
+                <button className="btn btn-primary" onClick={() => navigate("/checkout")}>Tiếp tục</button>
               </div>
             </>
           ) : (

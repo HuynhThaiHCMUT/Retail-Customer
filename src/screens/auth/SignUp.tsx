@@ -3,8 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSignUpMutation } from "../../services/api";
 import { useAppDispatch } from "../../store/hooks";
-import { setUser, setToken } from "../../store/auth.slice";
-import { useNavigate } from "react-router-dom";
+import { setUser, setToken } from "../../store/auth";
+import { useLocation, useNavigate } from "react-router-dom";
 import { SignUpDtoSchema, type SignUpDto } from "../../dto/auth.dto";
 import handleError from "../../utils/error-handler";
 import { EyeOff, Eye } from "lucide-react";
@@ -16,6 +16,9 @@ export default function SignUpPage() {
   const [signUp, { isLoading }] = useSignUpMutation();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = (location.state as { from?: Location })?.from?.pathname ?? "/";
 
   const {
     register,
@@ -43,7 +46,11 @@ export default function SignUpPage() {
       }
 
       dispatch(setUser((res)));
-      navigate("/", { replace: true });
+      if (from === "/signin" || from === "/signup") {
+        navigate("/", { replace: true });
+      } else {
+        navigate(from, { replace: true });
+      }
 
     } catch (err: unknown) {
       handleError(err);
@@ -128,7 +135,7 @@ export default function SignUpPage() {
             style={{ marginTop: 14 }}
             type="button"
             className="btn btn-full btn-outline"
-            onClick={() => navigate("/signin")}
+            onClick={() => navigate("/signin", { state: { from: (location.state as { from?: Location })?.from } })}
           >
             Quay về Đăng Nhập
           </button>

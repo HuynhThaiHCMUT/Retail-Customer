@@ -1,7 +1,7 @@
 import { Image } from "lucide-react";
 import type { ProductDto } from "../../dto/product.dto";
 import { useAppDispatch } from "../../store/hooks";
-import { addItem } from "../../store/order.slice";
+import { addItem } from "../../store/order";
 import getImageUrl from "../../utils/get-image";
 
 type ProductCardProps = {

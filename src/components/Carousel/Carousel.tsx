@@ -2,22 +2,14 @@ import React, { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export type CarouselProps<T> = {
-  /** Section title (optional) */
   title?: string;
-  /** Extra actions beside the title (like filters or buttons) */
   headerAction?: React.ReactNode;
-  /** Items to render */
   items: T[];
-  /** Render function for each item */
   renderItem: (item: T, index: number) => React.ReactNode;
-  /** Custom CSS class */
   className?: string;
-  /** Number of visible items */
   visibleCount?: number;
-  /** Optional navigation icons */
   prevIcon?: React.ReactNode;
   nextIcon?: React.ReactNode;
-  /** Section-level wrapper */
   wrapperClassName?: string;
 };
 

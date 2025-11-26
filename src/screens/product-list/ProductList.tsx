@@ -8,7 +8,7 @@ const ProductList: React.FC = () => {
   const [searchParams] = useSearchParams();
   const searchQuery = searchParams.get("search") ?? "";
   const categoriesFilter = searchParams.getAll("categories") ?? [];
-  const { data: products = [] } = useGetProductsQuery({ name: searchQuery, categories: categoriesFilter.join(",") });
+  const { data: products = [] } = useGetProductsQuery({ name: searchQuery, categories: categoriesFilter.join(","), limit: 0 });
 
   useEffect(() => {
     console.log("Fetch products with search:", searchQuery);

@@ -67,8 +67,12 @@
   font-size: 13px;
 }
 
+.opi-unit-container {
+  flex: 1;
+  display: flex;
+}
+
 .opi-select {
-  flex: 1 1 auto;
   padding: 6px 8px;
   font-size: 13px;
   border-radius: 6px;

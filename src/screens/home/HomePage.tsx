@@ -54,9 +54,9 @@ const TopSoldCarousel: React.FC<TopSoldCarouselProps> = () => {
       title="Sản phẩm bán chạy"
       headerAction={
         <select className="select range-selector" value={range} onChange={handleRangeChange}>
-          <option value="day">Hôm nay</option>
-          <option value="week">Tuần này</option>
-          <option value="month">Tháng này</option>
+          <option value="day">24h trước</option>
+          <option value="week">Tuần trước</option>
+          <option value="month">Tháng trước</option>
         </select>
       }
       items={data}

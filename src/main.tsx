@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom";
 import { DialogProvider } from "./components/Dialog/Dialog";
-import { store } from "./store/store";
+import { store } from "./store";
 import App from "./App";
 import "./index.css";
 

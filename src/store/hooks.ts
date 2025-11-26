@@ -1,5 +1,5 @@
 import { type TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
-import type { RootState, AppDispatch } from "./store";
+import type { RootState, AppDispatch } from ".";
 
 /** Use these instead of plain useDispatch/useSelector */
 export const useAppDispatch = () => useDispatch<AppDispatch>();

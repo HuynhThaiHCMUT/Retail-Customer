@@ -7,7 +7,7 @@ import {
   removeItem,
   updateQuantity,
   updateUnit,
-} from '../../store/order.slice'
+} from '../../store/order'
 import { Trash, Minus, Plus } from 'lucide-react' // replace with @tamagui/lucide-icons if you prefer
 
 import './OrderProductItem.css'
@@ -89,23 +89,26 @@ export const OrderProductItem = forwardRef<
 
             {editable ? (
               <>
-                {product.baseUnit &&
-                  (product.units && product.units.length > 0 ? (
-                    <select
-                      className="opi-select"
-                      value={item.unit}
-                      onChange={(e) => setUnit(e.target.value)}
-                    >
-                      <option value={product.baseUnit}>{product.baseUnit}</option>
-                      {product.units?.map((u: UnitDto) => (
-                        <option key={u.name} value={u.name}>
-                          {u.name}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <div className="opi-base-unit">{product.baseUnit}</div>
-                  ))}
+                <div className="opi-unit-container">
+                  {product.baseUnit &&
+                    (product.units && product.units.length > 0 ? (
+                      <select
+                        className="opi-select"
+                        value={item.unit}
+                        onChange={(e) => setUnit(e.target.value)}
+                      >
+                        <option value={product.baseUnit}>{product.baseUnit}</option>
+                        {product.units?.map((u: UnitDto) => (
+                          <option key={u.name} value={u.name}>
+                            {u.name}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <div className="opi-base-unit">{product.baseUnit}</div>
+                    ))
+                  }
+                </div>
 
                 <button
                   type="button"
@@ -154,19 +157,21 @@ export const OrderProductItem = forwardRef<
           </div>
         </div>
 
-        <button
-          type="button"
-          className="opi-delete-btn"
-          onClick={(e) => {
-            e.stopPropagation()
-            dispatch(removeItem({ id: item.id, unit: item.unit }))
-            onDelete?.(item.id)
-          }}
-          aria-label="Remove item"
-          title="Remove"
-        >
-          <Trash />
-        </button>
+        {editable && (
+          <button
+            type="button"
+            className="opi-delete-btn"
+            onClick={(e) => {
+              e.stopPropagation()
+              dispatch(removeItem({ id: item.id, unit: item.unit }))
+              onDelete?.(item.id)
+            }}
+            aria-label="Remove item"
+            title="Remove"
+          >
+            <Trash />
+          </button>
+        )}
       </div>
     </div>
   )

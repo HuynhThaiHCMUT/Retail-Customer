@@ -2,14 +2,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { ChevronDown, Search, ShoppingCart, User } from "lucide-react";
 import Logo from "../../assets/logo.png";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { removeUser } from "../../store/auth.slice";
-import { useNavigate } from "react-router-dom";
+import { removeUser } from "../../store/auth";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export const Header: React.FC = () => {
   const user = useAppSelector((state) => state.auth.user);
   const orderItems = useAppSelector((state) => state.order.items);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -75,14 +76,15 @@ export const Header: React.FC = () => {
             <ShoppingCart />
             {Array.isArray(orderItems) && orderItems.length > 0 && (
               <span className="cart-button__badge" aria-label={`${orderItems.length} order items in cart`}>
-                {orderItems.length}
+                {orderItems.reduce((sum, item) => sum + item.quantity, 0)}
               </span>
             )}
             <span className="rs-cart__text">Giỏ hàng</span>
           </button>
 
           {/* User wrapper: contains trigger and dropdown */}
-          <div className="rs-user-wrapper" ref={wrapperRef}>
+          {user.token ? (
+            <div className="rs-user-wrapper" ref={wrapperRef}>
             <button
               type="button"
               className="rs-user__trigger"
@@ -108,6 +110,11 @@ export const Header: React.FC = () => {
               </div>
             )}
           </div>
+        ) : (
+          <button className="rs-user__trigger" onClick={() => navigate("/signin", { state: { from: location } })}>
+            Đăng nhập
+          </button>
+        )}
         </div>
       </div>
     </header>

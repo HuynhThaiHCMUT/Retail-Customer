@@ -3,8 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSignInMutation } from "../../services/api.ts";
 import { useAppDispatch } from "../../store/hooks.ts";
-import { setUser, setToken } from "../../store/auth.slice.ts";
-import { useNavigate } from "react-router-dom";
+import { setUser, setToken } from "../../store/auth.ts";
+import { useLocation, useNavigate } from "react-router-dom";
 import { SignInDtoSchema, type SignInDto } from "../../dto/auth.dto.ts";
 import handleError from "../../utils/error-handler.ts";
 import { Eye, EyeOff } from "lucide-react";
@@ -15,6 +15,9 @@ export default function SignInPage() {
   const [signIn, { isLoading }] = useSignInMutation();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = (location.state as { from?: Location })?.from?.pathname ?? "/";
 
   const {
     register,
@@ -32,7 +35,11 @@ export default function SignInPage() {
       }
 
       dispatch(setUser(res));
-      navigate("/", { replace: true });
+      if (from === "/signin" || from === "/signup") {
+        navigate("/", { replace: true });
+      } else {
+        navigate(from, { replace: true });
+      }
       
     } catch (err: unknown) {
       handleError(err);
@@ -90,22 +97,10 @@ export default function SignInPage() {
             style={{ marginTop: 14 }}
             type="button"
             className="btn btn-full btn-outline"
-            onClick={() => navigate("/signup")}
+            onClick={() => navigate("/signup", { state: { from: (location.state as { from?: Location })?.from } })}
           >
             Đăng ký
           </button>
-
-          {/* <div style={{ marginTop: 14 }}>
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                alert("Forgot password flow to implement");
-              }}
-            >
-              Quên mật khẩu?
-            </a>
-          </div> */}
         </form>
       </div>
     </div>

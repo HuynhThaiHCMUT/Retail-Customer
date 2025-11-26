@@ -1,46 +1,38 @@
-import { type ReactNode } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { useEffect, type ReactNode } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "./store/hooks";
 import SignInPage from "./screens/auth/SignIn";
 import HomePage from "./screens/home/HomePage";
 import SignUpPage from "./screens/auth/SignUp";
-import { restoreUser } from "./store/auth.slice";
+import { restoreUser } from "./store/auth";
 import ProductList from "./screens/product-list/ProductList";
 import Order from "./screens/order/Order";
 import Checkout from "./screens/checkout/Checkout";
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const token = useAppSelector((s) => s.auth.user.token);
+  const location = useLocation();
+
   if (!token) {
-    return <Navigate to="/signin" replace />;
+    return <Navigate to="/signin" replace state={{ from: location }} />;
   }
-  return children;
+
+  return <>{children}</>;
 }
 
 export default function App() {
   const dispatch = useAppDispatch();
-  dispatch(restoreUser());
+  
+  useEffect(() => {
+    dispatch(restoreUser());
+  }, [dispatch]);
 
   return (
     <Routes>
       <Route path="/signin" element={<SignInPage />} />
       <Route path="/signup" element={<SignUpPage />} />
-      <Route
-        path="/products"
-        element={
-          <RequireAuth>
-            <ProductList />
-          </RequireAuth>
-        }
-      />
-      <Route
-        path="/order"
-        element={
-          <RequireAuth>
-            <Order />
-          </RequireAuth>
-        }
-      />
+      <Route path="/products" element={<ProductList />} />
+      <Route path="/order" element={<Order />} />
       <Route
         path="/checkout"
         element={
@@ -49,16 +41,9 @@ export default function App() {
           </RequireAuth>
         }
       />
-      <Route
-        path="/*"
-        element={
-          <RequireAuth>
-            <HomePage />
-          </RequireAuth>
-        }
-      />
+      <Route path="/*" element={<HomePage />} />
 
-      <Route path="*" element={<Navigate to="/signin" replace />} />
+      <Route path="*" element={<Navigate to="/*" replace />} />
     </Routes>
   );
 }

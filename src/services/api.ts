@@ -6,8 +6,8 @@ import {
   type FetchBaseQueryError,
 } from '@reduxjs/toolkit/query/react'
 import { Mutex } from 'async-mutex'
-import { type RootState } from '../store/store'
-import { removeUser, setToken } from '../store/auth.slice'
+import { type RootState } from '../store'
+import { removeUser, setToken } from '../store/auth'
 import { type  AuthDto, type  SignInDto, type  SignUpDto } from '../dto/auth.dto'
 import { type ApiError } from '../dto/error.dto'
 import {
