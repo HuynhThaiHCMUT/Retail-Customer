@@ -36,21 +36,21 @@ export const DialogProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     });
   }
 
-  function confirm(message: string, title = 'Confirm') {
-    return show({ message, title, type: 'confirm', confirmText: 'OK', cancelText: 'Cancel' }) as Promise<boolean>;
+  function confirm(message: string, title = 'Xác nhận') {
+    return show({ message, title, type: 'confirm', confirmText: 'OK', cancelText: 'Huỷ' }) as Promise<boolean>;
   }
 
-  function alert(message: string, title = 'Notice', type: Exclude<DialogType, 'confirm'> = 'info') {
+  function alert(message: string, title = 'Thông báo', type: Exclude<DialogType, 'confirm'> = 'info') {
     return show({ message, title, type, confirmText: 'OK' }) as Promise<void>;
   }
 
-  function success(message: string, title = 'Success') {
+  function success(message: string, title = 'Thành công') {
     return alert(message, title, 'success');
   }
-  function error(message: string, title = 'Error') {
+  function error(message: string, title = 'Lỗi') {
     return alert(message, title, 'error');
   }
-  function info(message: string, title = 'Info') {
+  function info(message: string, title = 'Thông tin') {
     return alert(message, title, 'info');
   }
 
@@ -61,7 +61,7 @@ export const DialogProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     setDialog(null);
   }
 
-  function getIcon(type: DialogType) {
+  function getIcon(type?: DialogType) {
     switch (type) {
       case 'success':
         return (<CheckCircle className="dialog__svg" />);
@@ -69,6 +69,7 @@ export const DialogProvider: React.FC<{ children: ReactNode }> = ({ children }) 
         return (<XCircle className="dialog__svg" />);
       case 'danger':
         return (<AlertTriangle className="dialog__svg" />);
+      case 'confirm':
       case 'info':
       default:
         return (<InfoIcon className="dialog__svg" />);
@@ -90,7 +91,7 @@ export const DialogProvider: React.FC<{ children: ReactNode }> = ({ children }) 
           >
             <div className="dialog__header">
               <div className="dialog__icon" aria-hidden>
-                {getIcon(dialog.type ?? 'info')}
+                {getIcon(dialog.type)}
               </div>
               <div className="dialog__titles">
                 <div id="dialog-title" className="dialog__title">{dialog.title ?? ''}</div>

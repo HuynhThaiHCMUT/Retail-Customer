@@ -3,12 +3,14 @@
   align-items: center;
 }
 .carousel__viewport {
+  display: flex;
   flex: 1;
   overflow-x: auto;
   padding: 12px 48px;
 }
 .carousel__track {
   display: flex;
+  flex: 1;
   gap: 32px;
   align-items: flex-start;
 }

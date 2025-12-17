@@ -8,7 +8,7 @@ const ProductList: React.FC = () => {
   const [searchParams] = useSearchParams();
   const searchQuery = searchParams.get("search") ?? "";
   const categoriesFilter = searchParams.getAll("categories") ?? [];
-  const { data: products = [] } = useGetProductsQuery({ name: searchQuery, categories: categoriesFilter.join(","), limit: 0 });
+  const { data: products = [], isLoading } = useGetProductsQuery({ name: searchQuery, categories: categoriesFilter.join(","), limit: 0 });
 
   useEffect(() => {
     console.log("Fetch products with search:", searchQuery);
@@ -18,14 +18,15 @@ const ProductList: React.FC = () => {
     <div className="rs-root">
       <Header />
       <main className="rs-main">
-        {products.length > 0 ? (
+        {products.length > 0 && (
           <div className="product-list">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
-        ) : (
-          <p>No products found</p>
+        )}
+        {products.length === 0 && !isLoading && (
+          <p>Không tìm thấy sản phẩm</p>
         )}
       </main>
     </div>

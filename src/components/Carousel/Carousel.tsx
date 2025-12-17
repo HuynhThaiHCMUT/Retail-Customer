@@ -24,13 +24,15 @@ export const Carousel = <T,>({
   prevIcon = <ChevronLeft />,
   nextIcon = <ChevronRight />,
 }: CarouselProps<T>) => {
+  const viewPortRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
   const scrollBy = (direction: "left" | "right") => {
+    const viewport = viewPortRef.current;
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || !viewport) return;
     const itemWidth = track.clientWidth / visibleCount;
-    track.scrollBy({
+    viewport.scrollBy({
       left: direction === "left" ? -itemWidth : itemWidth,
       behavior: "smooth",
     });
@@ -55,7 +57,7 @@ export const Carousel = <T,>({
             {prevIcon}
           </button>
 
-          <div className="carousel__viewport">
+          <div className="carousel__viewport" ref={viewPortRef}>
             <div className="carousel__track" ref={trackRef}>
               {items.map((item, i) => (
                 <div className="carousel__item" key={i}>

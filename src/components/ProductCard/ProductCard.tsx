@@ -3,6 +3,7 @@ import type { ProductDto } from "../../dto/product.dto";
 import { useAppDispatch } from "../../store/hooks";
 import { addItem } from "../../store/order";
 import getImageUrl from "../../utils/get-image";
+import { useDialog } from "../Dialog/Dialog";
 
 type ProductCardProps = {
   product: ProductDto;
@@ -20,6 +21,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   className,
 }) => {
   const dispatch = useAppDispatch();
+  const { success } = useDialog();
   const handleAdd = () => {
     if (onAdd) onAdd(product, 1);
     else
@@ -33,6 +35,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           total: product.price,
         })
       );
+    success(`"${product.name}" đã được thêm vào giỏ hàng.`, "Thêm vào giỏ hàng thành công");
   };
 
   const picture = product.pictures?.[0];

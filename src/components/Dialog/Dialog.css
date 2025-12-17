@@ -101,6 +101,7 @@
 .dialog--danger .dialog__icon { background: var(--color-danger); }
 .dialog--info .dialog__icon { background: var(--color-info); }
 .dialog--alert .dialog__icon { background: var(--color-info); }
+.dialog--confirm .dialog__icon { background: var(--color-info); }
 
 /* small responsive tweaks */
 @media (max-width: 420px) {

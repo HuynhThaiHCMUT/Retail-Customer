@@ -12,6 +12,7 @@ import { Trash, Minus, Plus } from 'lucide-react' // replace with @tamagui/lucid
 
 import './OrderProductItem.css'
 import type { UnitDto } from '../../dto/unit.dto'
+import { useDialog } from '../Dialog/Dialog'
 
 export interface OrderProductItemProps {
   item: OrderProductItemDto
@@ -30,9 +31,20 @@ export const OrderProductItem = forwardRef<
 >(({ item, editable = false, onOpen, onDelete }, ref) => {
   const dispatch = useAppDispatch()
   const { data: product } = useGetProductQuery(item.id)
+  const { confirm } = useDialog()
+
+  const handleDelete = async (id: string) => {
+    const confirmed = await confirm(
+      'Bạn có chắc chắn muốn xóa sản phẩm này khỏi đơn hàng?',
+      'Xác nhận xóa sản phẩm'
+    )
+    if (confirmed) {
+      dispatch(removeItem({ id: item.id, unit: item.unit }))
+      onDelete?.(id)
+    }
+  }
 
   useImperativeHandle(ref, () => ({
-    // no swipe to close on web: keep a no-op close so consumers that expect it won't crash
     close: () => {},
   }))
 
@@ -163,8 +175,7 @@ export const OrderProductItem = forwardRef<
             className="opi-delete-btn"
             onClick={(e) => {
               e.stopPropagation()
-              dispatch(removeItem({ id: item.id, unit: item.unit }))
-              onDelete?.(item.id)
+              handleDelete(item.id)
             }}
             aria-label="Remove item"
             title="Remove"

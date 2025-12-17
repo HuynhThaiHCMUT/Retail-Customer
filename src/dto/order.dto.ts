@@ -21,8 +21,8 @@ export type CreatePOSOrderDto = z.infer<typeof CreatePOSOrderDtoSchema>
 
 export const CreateOnlineOrderDtoSchema = CreatePOSOrderDtoSchema.extend({
   customerId: z.string(),
-  address: z.string(),
-  phone: phoneSchema.nullish(),
+  address: z.string().nonempty('Bạn cần nhập địa chỉ giao hàng'),
+  phone: phoneSchema.nonempty('Bạn cần nhập số điện thoại'),
   email: emailSchema.nullish(),
   customerName: z.string(),
 })

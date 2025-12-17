@@ -25,7 +25,7 @@ const Checkout: React.FC = () => {
   const user = useAppSelector((state) => state.auth.user);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { error: errorDialog } = useDialog();
+  const { error: errorDialog, success: successDialog } = useDialog();
 
   const [createOrder, { isLoading }] = useCreateOnlineOrderMutation();
 
@@ -61,6 +61,7 @@ const Checkout: React.FC = () => {
       await errorDialog("Lỗi khi tạo đơn hàng", error);
     } else {
       dispatch(clearOrder());
+      await successDialog("Đặt hàng thành công", "Đơn hàng của bạn đã được tạo thành công.");
       navigate("/", { replace: true });
     }
   }

@@ -8,12 +8,15 @@ import { restoreUser } from "./store/auth";
 import ProductList from "./screens/product-list/ProductList";
 import Order from "./screens/order/Order";
 import Checkout from "./screens/checkout/Checkout";
+import { useDialog } from "./components/Dialog/Dialog";
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const token = useAppSelector((s) => s.auth.user.token);
   const location = useLocation();
+  const { info } = useDialog();
 
   if (!token) {
+    info("Vui lòng đăng nhập để tiếp tục.");
     return <Navigate to="/signin" replace state={{ from: location }} />;
   }
 
